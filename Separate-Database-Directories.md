@@ -25,7 +25,7 @@ Many TokuDB users have complained about storing all of the TokuDB files in the s
 ### Abort fcreate
 * unlink "a_b_tid".
 
-### Fcreate recovery
+### Recover fcreate
 * unlink "a_b_tid".
 * create fractal tree in new file "a_b_tid".
 
