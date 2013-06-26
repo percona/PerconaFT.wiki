@@ -21,7 +21,7 @@ Many TokuDB users have complained about the single data directory and have sugge
 * do nothing.
 
 ### Rollback abort
-* unlink the iname a_b_tid.
+* unlink a_b_tid.
 
 ### Recovery 
 * unlink iname a_b_tid.
@@ -39,5 +39,30 @@ Many TokuDB users have complained about the single data directory and have sugge
 * One way to do this while maintaining the tokudb directory is to change the dname to iname mapping.
 * What if we mapped the dname "a/b" to an iname like "a/b_tid"?
 * We would have to transactionally create and remove directory "a".
+
+### Create "a/b"
+* generate an iname a/b_tid from a/b.
+* tokudb directory put a/b -> a/b_tid.  this grabs a write lock on a/b.
+* add an fcreate rollback log entry.
+* add an fcreate recovery log entry.
+* make sure that a/b_tid does not exist.
+* mkdir "a".  ok if it already exists.
+* create fractal tree in file a/b_tid.
+
+Todo
+* Need to lock "a" somehow.
+
+### Rollback commit
+* do nothing.
+
+### Rollback abort
+* unlink a/b_tid.
+
+### Recovery 
+* unlink iname a/b_tid.
+* mkdir "a"
+* create fractal tree in new file a/b_tid.
+
+### Rename "a/b" to "c/d"
 
 
