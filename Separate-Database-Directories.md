@@ -16,15 +16,16 @@ Many TokuDB users have complained about storing all of the TokuDB files in the s
 * add an fcreate rollback log entry.
 * add an fcreate recovery log entry.
 * make sure that "a_b_tid" does not exist.
+* why not unlink "a_b_tid"?
 * create fractal tree in file "a_b_tid".
 
-### Rollback commit
+### Commit fcreate
 * do nothing.
 
-### Rollback abort
+### Abort fcreate
 * unlink "a_b_tid".
 
-### Recovery 
+### Fcreate recovery
 * unlink "a_b_tid".
 * create fractal tree in new file "a_b_tid".
 
@@ -50,16 +51,16 @@ Many TokuDB users have complained about storing all of the TokuDB files in the s
 * mkdir "a".  ok if it already exists.
 * create fractal tree in file "a/b_tid".
 
-### Rollback commit
+### Commit fcreate
 * do nothing.
 
-### Rollback abort
+### Abort fcreate
 * unlink "a/b_tid".
 * maybe rmdir "a"?
 
-### Recovery 
+### Recover fcreate
 * unlink "a/b_tid".
-* mkdir "a"
+* maybe mkdir "a"
 * create fractal tree in new file "a/b_tid".
 
 ### Rename "a/b" to "c/d"
@@ -72,14 +73,14 @@ Many TokuDB users have complained about storing all of the TokuDB files in the s
 * rename "a/b_tid" to "c/d_tid". this may create directory "c".
 * maybe remove directory "a"?
 
-### rollback commit
+### Commit rename
 * do nothing.
 
-### rollback abort
+### Abort rename
 * rename "c/d_tid" to "a/b_tid".
 * maybe remove directory "c"?
 
-### recovery
+### Recover rename
 * what is the state of "a/b_tid"?
 * what is the state of "c/d_tid"?
 * rename "a/b_tid" to "c/d_tid".
