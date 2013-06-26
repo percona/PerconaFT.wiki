@@ -7,42 +7,43 @@ Many TokuDB users have complained about storing all of the TokuDB files in the s
 ## Current Algorithm
 * We use the tokudb directory dictionary to map database names (dname) to internal names (iname).
 * The iname is a flattened file name obtained from the dname and the transaction id.
+* This causes all of the TokuDB files to be put in the same directory.
 * The tokudb directory locks acquired when creating and renaming databases are used to serialize these operations.
 
 ### Create "a/b"
-* generate an iname a_b_tid from a/b.  note that the iname is a flattened mapping from the dname.
-* tokudb directory put a/b -> a_b_tid.  this grabs a write lock on a/b.
+* generate an iname "a_b_tid" from "a/b".  note that the iname is a flattened mapping from the dname.
+* tokudb directory put "a/b" -> "a_b_tid".  this grabs a write lock on "a/b".
 * add an fcreate rollback log entry.
 * add an fcreate recovery log entry.
-* make sure that a_b_tid does not exist.
-* create fractal tree in file a_b_tid.
+* make sure that "a_b_tid" does not exist.
+* create fractal tree in file "a_b_tid".
 
 ### Rollback commit
 * do nothing.
 
 ### Rollback abort
-* unlink a_b_tid.
+* unlink "a_b_tid".
 
 ### Recovery 
-* unlink iname a_b_tid.
-* create fractal tree in new file a_b_tid.
+* unlink "a_b_tid".
+* create fractal tree in new file "a_b_tid".
 
 ### Rename "a/b" to "c/d"
-* tokudb directory serializable get a/b.  this grabs a write lock on a/b and returns the current iname.
-* tokudb directory serializable get c/d.  check that c/d does not exist.
-* tokudb directory delete a/b.
-* tokudb directory put c/d -> iname.
+* tokudb directory serializable get "a/b".  this grabs a write lock on "a/b" and returns the current iname.
+* tokudb directory serializable get "c/d".  check that "c/d" does not exist.
+* tokudb directory delete "a/b".
+* tokudb directory put "c/d" -> iname.
 * note that no files are renamed; only the mapping in the tokudb directory is changed.
 
 ## New Algorithm
 * We want to put the TokuDB database files in separate directories.
 * One way to do this while maintaining the tokudb directory is to change the dname to iname mapping.
-* What if we mapped the dname "a/b" to an iname like "a/b_tid"?
-* We would have to transactionally create and remove directory "a".
+* We map the dname "a/b" to the iname "a/b_tid", and create the directory "a" when necessary.
 
 ### Create "a/b"
 * generate an iname a/b_tid from a/b.
-* tokudb directory put a/b -> a/b_tid.  this grabs a write lock on a/b.
+* tokudb directory put a/b -> a/b_tid.  this grabs a write lock on "a/b".
+* tokudb directory put a -> null string.  this grabs a write lock on "a".
 * add an fcreate rollback log entry.
 * add an fcreate recovery log entry.
 * make sure that a/b_tid does not exist.
