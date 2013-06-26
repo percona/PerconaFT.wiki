@@ -2,7 +2,7 @@
 
 We currently put all of the factal tree files in the same data directory.  This can cause the data directory to become very large.  Although most recent file systems store directories in a tree, older file systems use a data structure that has bad performance when it gets large.  In addition, management of a large number of files in a single directory becomes cumbersome as the directory becomes large.
 
-Many TokuDB users have complained about the single data directory and have suggested that we store files in sub directories of the data directory. In the TokuDB for MySQL product, we could store all of the TokuDB files for a table in the database directory that the table is defined in.
+Many TokuDB users have complained about storing all of the TokuDB files in the same directory.  We could store the files that correspond to a MySQL table in a directory that corresponds with the database that the table is defined in.
 
 ## Current Algorithm
 * We use the tokudb directory dictionary to map database names (dname) to internal names (iname).
