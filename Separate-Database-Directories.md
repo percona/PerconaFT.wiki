@@ -10,7 +10,7 @@ Many TokuDB users have complained about the single data directory and have sugge
 * The tokudb directory locks acquired when creating and renaming databases are used to serialize these operations.
 
 ### Create "a/b"
-* generate an iname a_b_tid from a/b.
+* generate an iname a_b_tid from a/b.  note that the iname is a flattened mapping from the dname.
 * tokudb directory put a/b -> a_b_tid.  this grabs a write lock on a/b.
 * add an fcreate rollback log entry.
 * add an fcreate recovery log entry.
@@ -50,7 +50,7 @@ Many TokuDB users have complained about the single data directory and have sugge
 * create fractal tree in file a/b_tid.
 
 Todo
-* Need to lock "a" somehow.
+* Need to lock "a" somehow.  Maybe we can put a key "a" into the tokudb directory.
 
 ### Rollback commit
 * do nothing.
@@ -64,5 +64,23 @@ Todo
 * create fractal tree in new file a/b_tid.
 
 ### Rename "a/b" to "c/d"
+* generate iname a/b_tid from a/b.
+* lock a/b in the tokudb directory.
+* ensure that c/d does not exist in the tokudb directory.
+* generate iname c/d_tid from c/d.
+* add a rename rollback log entry.
+* add a rename recovery log entry.
+* rename a/b_tid to c/d_tid. this may create directory "c".
+* maybe remove directory "a"?
 
+### rollback commit
+* do nothing
 
+### rollback abort
+* rename c/d_tid to a/b_tid.
+* maybe remove directory "c"?
+
+### recovery
+* what is the state of a/b_tid?
+* what is the state of c/d_tid?
+* rename a/b_tid to c/d_tid.
