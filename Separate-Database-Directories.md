@@ -41,47 +41,48 @@ Many TokuDB users have complained about storing all of the TokuDB files in the s
 * We map the dname "a/b" to the iname "a/b_tid", and create the directory "a" when necessary.
 
 ### Create "a/b"
-* generate an iname a/b_tid from a/b.
-* tokudb directory put a/b -> a/b_tid.  this grabs a write lock on "a/b".
-* tokudb directory put a -> null string.  this grabs a write lock on "a".
+* generate an iname "a/b_tid" from "a/b".
+* tokudb directory put "a/b" -> "a/b_tid".  this grabs a write lock on "a/b".
+* tokudb directory put "a" -> null string.  this grabs a write lock on "a".
 * add an fcreate rollback log entry.
 * add an fcreate recovery log entry.
-* make sure that a/b_tid does not exist.
+* make sure that "a/b_tid" does not exist.
 * mkdir "a".  ok if it already exists.
-* create fractal tree in file a/b_tid.
-
-Todo
-* Need to lock "a" somehow.  Maybe we can put a key "a" into the tokudb directory.
+* create fractal tree in file "a/b_tid".
 
 ### Rollback commit
 * do nothing.
 
 ### Rollback abort
-* unlink a/b_tid.
+* unlink "a/b_tid".
+* maybe rmdir "a"?
 
 ### Recovery 
-* unlink iname a/b_tid.
+* unlink "a/b_tid".
 * mkdir "a"
-* create fractal tree in new file a/b_tid.
+* create fractal tree in new file "a/b_tid".
 
 ### Rename "a/b" to "c/d"
-* generate iname a/b_tid from a/b.
-* lock a/b in the tokudb directory.
-* ensure that c/d does not exist in the tokudb directory.
-* generate iname c/d_tid from c/d.
+* generate iname "a/b_tid" from "a/b".
+* lock "a" and "a/b" in the tokudb directory.
+* ensure that "c/d" does not exist in the tokudb directory.
+* generate iname "c/d_tid" from "c/d".
 * add a rename rollback log entry.
 * add a rename recovery log entry.
-* rename a/b_tid to c/d_tid. this may create directory "c".
+* rename "a/b_tid" to "c/d_tid". this may create directory "c".
 * maybe remove directory "a"?
 
 ### rollback commit
-* do nothing
+* do nothing.
 
 ### rollback abort
-* rename c/d_tid to a/b_tid.
+* rename "c/d_tid" to "a/b_tid".
 * maybe remove directory "c"?
 
 ### recovery
-* what is the state of a/b_tid?
-* what is the state of c/d_tid?
-* rename a/b_tid to c/d_tid.
+* what is the state of "a/b_tid"?
+* what is the state of "c/d_tid"?
+* rename "a/b_tid" to "c/d_tid".
+
+### remove "a/b"
+TODO
