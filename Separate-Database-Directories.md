@@ -6,7 +6,7 @@ Many TokuDB users have complained about the single data directory and have sugge
 
 ## Current Algorithm
 * We use the tokudb directory dictionary to map database names (dname) to internal names (iname).
-* The iname is a flattened file mapped from the dname and the transaction id.
+* The iname is a flattened file name obtained from the dname and the transaction id.
 * The tokudb directory locks acquired when creating and renaming databases are used to serialize these operations.
 
 ### Create "a/b"
@@ -21,7 +21,7 @@ Many TokuDB users have complained about the single data directory and have sugge
 * do nothing.
 
 ### Rollback abort
-* unlink the iname a_b on close.
+* unlink the iname a_b.
 
 ### Recovery 
 * unlink iname a_b.
@@ -32,6 +32,7 @@ Many TokuDB users have complained about the single data directory and have sugge
 * tokudb directory serializable get c/d.  check that c/d does not exist.
 * tokudb directory delete a/b.
 * tokudb directory put c/d -> iname a_b.
+* note that no files are renamed; only the mapping in the tokudb directory is changed.
 
 ## New Algorithm
 
