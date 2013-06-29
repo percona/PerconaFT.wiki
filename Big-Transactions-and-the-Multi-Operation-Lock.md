@@ -10,8 +10,12 @@ Customers have reported that database operations are serialized during a big tra
 
 Suppose that the multi operation lock is split into two locks: a big multi operation lock and a small multi operation lock.  When a big transaction commits or aborts, the big multi operation lock is read locked.  Similarly, when a small transaction commits or aborts, the small multi operation lock is read locked.  The checkpoint thread write locks the big multi operation lock and then write locks the small multi operation locks.
 
-
+Suppose that there are one or more big transactions committing or aborting.  The checkpoint thread will be blocked until all of the big transactions complete.  However, small transactions continue to be completed since the checkpoint thread is waiting to write lock the big multi operation lock and the small transactions grab the small multi operation lock.   This solves the serialization problem for small transactions.  However, any new big transactions that start to commit or abort while a checkpoint is trying to write lock the big multi operation lock will be suspended.
 
 ## What is a big transaction?
 
+A big transaction can be defined as a transaction that has spilled out of memory to the rollback file.
+
 ## More Problems
+
+1. Since the checkpoint thread is suspended behind one or more big transactions, the time between checkpoints is proportional to the size of the big transaction.  Since this can be arbitrarily large, the recovery log can get very large and so can the crash recovery time.
