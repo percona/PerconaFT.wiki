@@ -1,5 +1,3 @@
-# Big Transactions and the Multi Operation Lock
-
 Customers have reported that database operations are serialized during a big transaction commit or abort.  We have found that the multi operation lock is the culprit.
 
 1. A big transaction commits or aborts.  It grabs a read lock on the multi operation lock and then processes its rollback log.  For a big transaction, this can take a long time.
