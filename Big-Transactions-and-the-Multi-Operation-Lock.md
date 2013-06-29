@@ -19,3 +19,4 @@ A big transaction can be defined as a transaction that has spilled out of memory
 ## More Problems
 
 1. Since the checkpoint thread is suspended behind one or more big transactions, the time between checkpoints is proportional to the size of the big transaction.  Since this can be arbitrarily large, the recovery log can get very large and so can the crash recovery time.
+2. Any fractal tree operation that needs a checkpoint can be delayed arbitrarily long by a big transaction.
