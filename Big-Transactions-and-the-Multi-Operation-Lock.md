@@ -4,7 +4,7 @@ Customers have reported that database operations are serialized during a big tra
 2. When a checkpoint is started and a big transaction commit or abort is running, the checkpoint operation blocks when it tries to grab a write lock on the multi operation lock.
 3. Any other transaction that commits or aborts tries to grab a read lock on the multi operation lock.  The lock is not granted because there is a write lock pending and the lock prefers writers over readers.  All commits or aborts are suspended until the big transaction commit or abort finishes and the checkpoint completes.  The time here is proportional to the size of the big transaction.
 
-## Lock Splitting
+## Splitting the Multi Operation Lock
 
 Suppose that the multi operation lock is split into two locks: a big multi operation lock and a small multi operation lock.  When a big transaction commits or aborts, the big multi operation lock is read locked.  When a small transaction commits or aborts, the small multi operation lock is read locked.  The checkpoint operation grabs a write lock on the big multi operation lock and then a write lock on the small multi operation lock.
 
