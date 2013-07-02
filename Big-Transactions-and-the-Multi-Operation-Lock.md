@@ -19,3 +19,10 @@ A big transaction can be defined as a transaction that has spilled it rollback l
 1. Since the checkpoint thread is suspended behind one or more big transactions, the time between checkpoints is proportional to the size of the big transaction.  Since this can be arbitrarily large, the recovery log can get very large and so can the crash recovery time.
 2. Any fractal tree operation that needs a checkpoint can be delayed arbitrarily long by a big transaction.  For example, hot indexing checkpoints.
 
+## MySQL test case
+1. set global tokudb_checkpoint_on_flush_logs=true.
+2. abort a big transaction.
+3. flush logs (should block).
+4. insert a row into the same table that the big transaction was writing to.  this should succeed.
+5. when the big txn finally completes, the flush logs should do a checkpoint and complete.
+
