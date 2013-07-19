@@ -16,12 +16,28 @@ I see three inefficiencies, in order of importance. The first one is much bigger
 
 Solving the third inefficiency is simple. Instead of storing an eight byte address in the OMT, we can store a four byte offset. On pure insertion workloads, we can do a simple realloc when the mempool runs out of space, and do the compression of the key space only when we notice the mempool becoming heavily fragmented on delete. I prototyped this once upon a time with trac ticket #4135, but there was too much other stuff happening for this change to make it in. Solving this will also enable dealing with the first two inefficiencies.
 
-High level challenges and thoughts on whatever we do:
+To solve the first two inefficiencies, we can do something along the following lines. 
+
+First, let's inline the keys inside of the OMT, so when we examine an OMT node, we don't induce a cache miss to look at the key. Keys are variable size, so we need the ability to inline variable length keys. I think we can get away with using two bytes to save the length. This also means never having the array format when searching basement nodes. Given the caching behavior of the current array basement node OMT, I think I am ok with that, but I would like to hear feedback. Note that by not having the array format, we introduce 10 bytes of overhead per OMT node, two for the length of the key and eight for the child pointers.
+
+Second, we should try to layout the nodes in a smarter order than sequential, or whatever it is we have now. If we use something like a van Emde Boas layout (google it, please), we should get better caching behavior. As the OMT is modified, the layout will stray from the the van Emde Boas layout (which is a static layout), but we can repack it into the VEB layout on rebalance, or after N operations (for some N). This needs some design and experimentation work. Honestly, I think the high order bit here is that we should layout the data in SOMETHING that is smarter. It does not have to be VEB, and we need to design the specifics, but I think there are gains to be had here. VEB is just one good option and cache-oblivious.
+
+Here is a plan of attack for getting this work done:
+ - one person needs to decouple the keys from the leafentries. That includes handling inefficiency #3. Right now, keys are embedded in ULE's and leafentries. This coupling should not exist. We can take benchmarks here if we want (we probably should just for our sanity). 
+ - in parallel if possible, one person can work on an OMT that allows OMT nodes to store variable length values. This first step does NOT need a smarter layout of nodes like the VEB layout.
+ - With keys decoupled from leafentries and the first pass OMT work done, we can replace basement node OMTs with these new OMTs that inline keys. At this point, we should see SOME gains in performance, because cache misses will be reduced. We should also run perf just to see what changes. Hopefully, we see fewer cache misses.
+ - as an aside, at this point, we may want to just take the opportunity to change the on disk format of leaf nodes to layout the keys first, and then the vals. This is unnecessary, but it may prove easier than dealing with the existing on disk format, and may help compression a little bit.
+ - at this point, if we want to (and I hope we do), we can try to layout the nodes of the OMT in some smarter way, like VEB.
+
+Also, a note here, when talking about this new OMT, I don't want to do away with the old OMT. The old OMT is used in other places and works well, and no need to change that code. Perhaps we just want to add a new OMT?
+
+Some high level challenges and thoughts on whatever we do:
  - getting serialization and deserialization to work right
  - getting rebalancing of leaf nodes on checkpoint clone to work right. We should also be careful of adding work to this path, as it may hurt checkpoint variability.
  - Assuming we want to use a different OMT, I don't want to change the existing OMT. At least not immedietely. That is well tested working code used everywhere, and no need to risk issues in other areas when optimizing this one.
+ - Do range queries suffer?
 
-THIS DOCUMENT IS NOT YET COMPLETE!!!
+As the final point, internal nodes and the OMTs that index message buffers suffer from the same issues. We can apply the same logic and solve the same problems. This should help insertion speed and mixed read/write workloads, such as TPCC. I don't think any design level discussion needs to happen on that.
 
 ****************************************
 rebalancing nodes on checkpoint clone, is this an issue?
