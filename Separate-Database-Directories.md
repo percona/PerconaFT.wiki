@@ -59,3 +59,6 @@ For the TokuDB product, MySQL is responsible for the creation of the database di
 When we set the TokuDB data directory system variable, TokuDB data files should be created in a directory different than the
 MySQL data directory.  
 We are now responsible for directory creation and removal.
+
+### Upgrades
+Did not consider how to upgrade from prior (flat iname mapping) TokuDB versions.
