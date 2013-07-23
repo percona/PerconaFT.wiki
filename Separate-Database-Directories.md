@@ -18,8 +18,8 @@ We could store the files that correspond to a MySQL table in a directory that co
 * We want to put the TokuDB database files in separate directories.
 * One way to do this is to change the dname to iname mapping.
 * We can honor the directory structure specificed in the dname.
-* We map the dname "a/b" to the iname "a/b_tid.tokudb".
-* In addition, since a rename operation will use a different iname for the new dname, we need to use a transactional rename operation.
+* For example, we map the dname "a/b" to the iname "a/b_tid.tokudb".
+* In addition, since a rename operation will use a different iname for the new dname, we need to use a transactional file rename operation.
 
 ### Dname to Iname mapping
 MySQL generates dnames that look like "DATABASENAME/TABLENAME_DICTIONARYNAME".  
