@@ -62,3 +62,7 @@ We are now responsible for directory creation and removal.
 
 ### Upgrades
 Did not consider how to upgrade from prior (flat iname mapping) TokuDB versions.
+
+### Fsync the directories
+Do we need to fsync the source and destination directories of the file rename operation?
+
