@@ -1,4 +1,4 @@
-# Open Files Limit
+#
 
 ## User data
 TokuDB stored user defined databases in files.  In the current design, there is a one to one correspondence between user defined databases and files.  One could store a user defined databases in multiple files, or multiple databases in a single file, or some other mapping of databases to files.  For this topic, the mapping is irrelevant.  What does matter is how TokuDB handles the case when a file can not be opened.  We currently abort the server.  We want to fail the database open instead.
