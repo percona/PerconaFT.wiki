@@ -4,6 +4,7 @@ The locktree is an in-memory data structure that represents the row locks that a
 Row locks, each containing:
 - The key range that is locked
 - The transaction id that owns the lock
+
 Pending lock requests, each containing:
 - The key range that is requested
 - The transaction id that is blocked
