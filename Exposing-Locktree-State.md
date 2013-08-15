@@ -13,6 +13,7 @@ Pending lock requests, each containing:
 - The current state of the locktree and all lock requests.
     * Could include which transactions/ranges each request is waiting on
     * Example (in json):
+```  
     {
         locks: [
             { txnid: 5, ranges: [ { left, right } ] },
@@ -22,8 +23,10 @@ Pending lock requests, each containing:
             { txnid: 15, range: { left, right }, conflicts: [ { txnid: 7, ranges: [ { left, right } ] } ] }
         ]
     }
+```
 - Given a txnid, its state in the locktree and set of lock requests.
     * Example (in json): Transaction owns two locks and is blocked by two other transactions.
+```
     {
         txnid: 17,
         ranges: [
@@ -39,7 +42,9 @@ Pending lock requests, each containing:
             ]
         }
     }
+```
     * Example (in json): Transaction owns a single lock and is not blocked.
+```    
     {
         txnid: 14
         ranges: [
@@ -49,3 +54,4 @@ Pending lock requests, each containing:
             status: "active"
         }
     }
+```
