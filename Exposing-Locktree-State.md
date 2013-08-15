@@ -1,6 +1,6 @@
 The locktree is an in-memory data structure that represents the row locks that are held and waited-on by live transactions. When a client fails to acquire a row lock (because of a conflicting row lock owned by some other transaction), there is little information reported back to the caller. As a result, it is difficult to debug applications that are experiencing lock wait timeout. We want to make it easier to debug such applications by exposing locktree state information to the user.
 
-### What is stored in the locktree
+### What is stored in the locktree?
 Row locks, each containing:
 - The key range that is locked
 - The transaction id that owns the lock
