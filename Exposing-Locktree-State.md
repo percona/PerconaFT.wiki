@@ -9,7 +9,7 @@ Pending lock requests, each containing:
 - The key range that is requested
 - The transaction id that is blocked
 
-### What information would be useful to users?
+### What information could be useful to users?
 - The current state of the locktree and all lock requests.
     * Could include which transactions/ranges each request is waiting on
     * Example (in json):
@@ -55,3 +55,23 @@ Pending lock requests, each containing:
         }
     }
 ```
+
+# What info InnoDB provide in the information schema?
+- The state of pending requests and the transactions that block them.
+    * Example (in json):
+```
+    {
+        lock_id: "lock123",
+        lock_trx_id: "txn123",
+        lock_mode: "X", (exclusive)
+        lock_type: "RECORD", (row lock, as opposed to table lock)
+        lock_table: "test.table123",
+        lock_index: "test.table123.column123"
+        lock_space: "tablespace123",
+        lock_page: 123,
+        lock_rec: 456,
+        lock_data: "0x2000"
+    }
+```
+- Does not expose the entire state of row locks in the system.
+    * Sometimes, this can be too much information.
