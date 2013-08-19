@@ -52,7 +52,7 @@ Pending lock requests, each containing:
     }
 ```
 
-# What info InnoDB provide in the information schema?
+# What info does InnoDB provide in the information schema?
 - The state of pending requests and the transactions that block them.
     * Example (in json):
 ```
@@ -75,3 +75,7 @@ Pending lock requests, each containing:
     * lock_space (tablespace sounds like a storage thing)
     * lock_rec (fractal tree leaf entry?)
     * lock_page (cachetable pair lock?)
+
+### What should we do?
+- Initially, we should provide the same information InnoDB provides, minus lock_space/rec/page. This should cover most use cases.
+- We should wait for user feedback before providing more than this.
