@@ -33,14 +33,12 @@ Pending lock requests, each containing:
             { left, right },
             { left, right }
         ]
-        state: {
-            status: "blocked"
-            requested_range: { left, right }
-            conflicts: [
-                { txnid: 5, ranges: [ { left, right } ] }
-                { txnid: 3, ranges: [ { left, right } ] }
-            ]
-        }
+        status: "blocked"
+        requested_range: { left, right }
+        conflicts: [
+            { txnid: 5, ranges: [ { left, right } ] }
+            { txnid: 3, ranges: [ { left, right } ] }
+        ]
     }
 ```
     * Example (in json): Transaction owns a single lock and is not blocked.
@@ -50,9 +48,7 @@ Pending lock requests, each containing:
         ranges: [
             { left, right }
         ]
-        state: {
-            status: "active"
-        }
+        status: "active"
     }
 ```
 
@@ -75,3 +71,7 @@ Pending lock requests, each containing:
 ```
 - Does not expose the entire state of row locks in the system.
     * Sometimes, this can be too much information.
+- But it does expose some state that isn't easy to get from the locktree:
+    * lock_space (tablespace sounds like a storage thing)
+    * lock_rec (fractal tree leaf entry?)
+    * lock_page (cachetable pair lock?)
