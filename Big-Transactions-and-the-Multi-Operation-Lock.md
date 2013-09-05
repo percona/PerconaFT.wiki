@@ -1,18 +1,26 @@
-Customers have reported that database operations are serialized during a big transaction commit or abort.  We have found that the multi operation lock is the culprit.
+# Big Transaction Commit Stalls
 
-1. When a big transaction commits or aborts, it grabs a read lock on the multi operation lock and then processes its rollback log.  For a big transaction, this can take a long time.
-2. When a checkpoint is started and a big transaction commit or abort is running, the checkpoint operation blocks when it tries to grab a write lock on the multi operation lock.
-3. Any other transaction that commits or aborts tries to grab a read lock on the multi operation lock.  The lock is not granted because there is a write lock pending and the lock prefers writers over readers.  All commits or aborts are suspended until the big transaction commit or abort finishes and the checkpoint completes.  The time here is proportional to the size of the big transaction.
+Big transactions build a big rollback log.  The entire rollback log must be processed when the transaction commits.  This takes time proportional to the number of operations performed by the transaction.  Committing a big transaction was observed to serialize other unrelated transactions until the big transaction completes. This can take an arbitrary length of time.
 
-## Splitting the Multi Operation Lock
+## Checkpoint Locking
 
-Suppose that the multi operation lock is split into two locks: a big multi operation lock and a small multi operation lock.  When a big transaction commits or aborts, the big multi operation lock is read locked.  When a small transaction commits or aborts, the small multi operation lock is read locked.  The checkpoint operation grabs a write lock on the big multi operation lock and then a write lock on the small multi operation lock.
+A reader writer lock is used to serialize transaction commits and checkpoints.  Transaction commits take a read lock.  Checkpoints take a write lock.  Usually, the portion of the checkpoint that holds the write lock is very short.  In addition, the reader write lock is fair.  Write lock requests are given precedence over read lock requests.
 
-Suppose that there are one or more big transactions committing or aborting.  The checkpoint operation will be blocked until all of the big transactions complete.  However, small transactions continue to be completed since the checkpoint thread is waiting to write lock the big multi operation lock and the small transactions grab the small multi operation lock.   This solves the serialization problem for small transactions.  However, any new big transaction that starts to commit or abort while a checkpoint is trying to grab a write lock on the big multi operation lock will be suspended.
+## The Bug
 
-## What is a big transaction?
+A big transaction would grab a read lock on the checkpoint lock.  Other transactions could still grab a read lock on the checkpoint lock and commit.  So far, so good.  When a checkpoint starts, a write lock is attempted to be grabbed.  Since there is a read lock active, the write lock attempt is blocked.  When other transactions try to grab a read lock on the checkpoint lock, they are blocked because there is a write lock pending.  So, all transaction commits are serialized until the big transaction completes.
 
-A big transaction can be defined as a transaction that has spilled it rollback log to the rollback file.
+## The Fix
+
+We split transactions into two classes:  big transactions and small transactions.  A big transaction is a transaction with a rollback log that was too big to fix in memory and had to be spilled to a file.  A small transaction's rollback log fits in memory.  We split the checkpoint lock into two reader writer locks:  a low priority lock and a high priority lock.  The checkpoint first grabs a write lock on the low priority lock and then write lock on the high priority lock.  Big transactions grab a read lock on the low priority lock.  Small transactions grab a read lock on the high priority lock.
+
+## Consequences
+
+Suppose that the checkpoint is blocked on the low priority lock waiting for a big transaction to complete.  Small transactions continue to complete since they use the high priority lock.  Other big transactions are serialized on the low priority lock. The situation is improved since commits of small transactions are not blocked.
+
+## Summary
+
+The fix is on the github ft-index master.  It was shipped in TokuDB 7.0.3 and TokuMX X.Y.Z.
 
 ## Problems not solved
 
