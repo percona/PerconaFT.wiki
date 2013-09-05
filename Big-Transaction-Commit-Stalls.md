@@ -4,7 +4,7 @@ Big transactions build a big rollback log.  The entire rollback log must be proc
 
 ## Checkpoint Locking
 
-A reader writer lock is used to serialize transaction commits and checkpoints.  Transaction commits take a read lock.  Checkpoints take a write lock.  Usually, the portion of the checkpoint that holds the write lock is very short.  In addition, the reader write lock is fair.  Write lock requests are given precedence over read lock requests.
+A reader writer lock is used to serialize transaction commits and checkpoints.  Transaction commits take a read lock.  Checkpoints take a write lock.  Usually, the portion of the checkpoint that holds the write lock is very short.  In addition, the reader write lock is fair: write lock requests are given precedence over read lock requests.
 
 ## The Bug
 
