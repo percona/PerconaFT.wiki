@@ -1,6 +1,6 @@
 # Big Transaction Commit Stalls
 
-Big transactions build a big rollback log.  The entire rollback log must be processed when the transaction commits.  This takes time proportional to the number of operations performed by the transaction.  Committing a big transaction was observed to serialize other unrelated transactions until the big transaction completes. This can take an arbitrary length of time.
+Big transactions build a big rollback log.  The entire rollback log must be processed when the transaction commits.  This takes time proportional to the number of operations performed by the transaction.  Committing a big transaction was observed to stall other unrelated transactions until the big transaction completes. This can take an arbitrary length of time.
 
 ## Checkpoint Locking
 
