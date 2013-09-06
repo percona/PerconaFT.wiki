@@ -1,10 +1,10 @@
 # Big Transaction Commit Stalls
 
-Big transactions build a big rollback log.  The entire rollback log must be processed when the transaction commits.  This takes time proportional to the number of operations performed by the transaction.  Committing a big transaction was observed to stall other unrelated transactions until the big transaction completes. This can take an arbitrary length of time.
+Big transactions build a big rollback log.  The entire rollback log must be processed when the transaction commits.  This takes time proportional to the number of operations performed by the transaction.  The commit of a big transaction can stall other unrelated transactions until the big transaction completes. This can take an arbitrary length of time.  We discuss when this stall happens and how we fixed it.  In addition, we discuss the tradeoffs of this bug fix.
 
 ## Checkpoint Locking
 
-A reader writer lock is used to serialize transaction commits and checkpoints.  Transaction commits take a read lock.  Checkpoints take a write lock.  Usually, the portion of the checkpoint that holds the write lock is very short.  In addition, the reader write lock is fair: write lock requests are given precedence over read lock requests.
+TokuDB periodically checkpoints the state of the the open fractal trees.  A reader writer lock is used to serialize transaction commits and checkpoints.  Transaction commits take a read lock.  Checkpoints take a write lock.  Usually, the time that the checkpoint that holds the write lock is very short.  In addition, the reader write lock is fair: write lock requests are given precedence over read lock requests.  The lock fairness leads to read lock outs, which can cause very long transaction commit stalls.
 
 ## The Bug
 
