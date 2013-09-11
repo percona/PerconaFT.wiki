@@ -20,11 +20,11 @@ A reader writer lock is used to serialize transaction commits, aborts and the ch
 
 Here is how the stalls occur.
 
-1. A big transaction grabs a read lock on the checkpoint lock.  
+1. A big transaction grabs a read lock on the checkpoint lock when it wants to commits or aborts.  
 1. Other transactions can still grab a read lock on the checkpoint lock and commit.  So far, so good.  
 1. When a checkpoint starts, a write lock is attempted to be grabbed.  Since there is a read lock active, the write lock attempt is blocked.  
 1. When other transactions try to grab a read lock on the checkpoint lock, they are blocked because there is a write lock pending.  
-1. Now, all transaction commits are serialized until the big transaction completes.
+1. Now, all transaction commits and aborts are serialized until the big transaction completes.
 
 ## The Bug Fix
 
