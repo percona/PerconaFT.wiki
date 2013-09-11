@@ -1,6 +1,6 @@
 # Stalls Caused by Big Transaction Commits or Aborts
 
-One of our customers sometimes observed lots of simple insertions stalled for a lot longer than expected.  Usually, these insertions completed in milliseconds, but the insertions sometimes were taking hundreds of seconds.  These stalls indicate some serialization bug in the fractal tree software, so the hunt was on.  We found that these stalls occurred when a big transaction was committing and the fractal tree software was taking a checkpoint.  This problem was fixed in both TokuDB 7.0.3 and TokuMX 1.0.3.  Please read on as we describe some details about this bug and how we fixed it.  We describe some of the relevent fractal tree algorithms first.
+One of our customers sometimes observed lots of simple insertions taking for a lot longer than expected to complete.  Usually, these insertions completed in milliseconds, but the insertions sometimes were taking hundreds of seconds.  These stalls indicate some serialization bug in the fractal tree software, so the hunt was on.  We found that these stalls occurred when a big transaction was committing and the fractal tree software was taking a checkpoint.  This problem was fixed in both TokuDB 7.0.3 and TokuMX 1.0.3.  Please read on as we describe some details about this bug and how we fixed it.  We describe some of the relevent fractal tree algorithms first.
 
 ## What is a big transaction?
 
