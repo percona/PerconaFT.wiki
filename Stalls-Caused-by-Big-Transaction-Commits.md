@@ -1,4 +1,4 @@
-# Big Transaction Commit Stalls
+# Stalls Caused by Big Transaction Commits
 
 Big transactions build a big rollback log.  The entire rollback log must be processed when the transaction commits.  This takes time proportional to the number of operations performed by the transaction.  The commit of a big transaction can stall other unrelated transactions until the big transaction completes. This can take an arbitrary length of time.  We discuss when this stall happens and how we fixed it.  In addition, we discuss the tradeoffs of this bug fix.
 
