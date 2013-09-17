@@ -1,12 +1,12 @@
 # Stalls Caused by Big Transaction Commits or Aborts
 
-One of our customers sometimes observed lots of simple insertions taking for a lot longer than expected to complete.  Usually, these insertions completed in milliseconds, but the insertions sometimes were taking hundreds of seconds.  These stalls indicate some serialization bug in the fractal tree software, so the hunt was on.  We found that these stalls occurred when a big transaction was committing and the fractal tree software was taking a checkpoint.  This problem was fixed in both TokuDB 7.0.3 and TokuMX 1.0.3.  Please read on as we describe some details about this bug and how we fixed it.  We describe some of the relevent fractal tree algorithms first.
+One of our customers sometimes observed lots of simple insertions taking for a lot longer than expected to complete.  Usually, these insertions completed in milliseconds, but the insertions sometimes were taking hundreds of seconds.  These stalls indicated the existence of a serialization bug in the fractal tree software, so the hunt was on.  We found that these stalls occurred when a big transaction was committing and the fractal tree software was taking a checkpoint.  This problem was fixed in both TokuDB 7.0.3 and TokuMX 1.0.3.  Please read on as we describe some details about this bug and how we fixed it.  We describe some of the relevant fractal tree algorithms first.
 
 ## What is a big transaction?
 
 Each transaction builds a rollback log as it performs fractal tree operations.  The rollback log is maintained in memory until it gets too big and is spilled to the tokudb rollback file.  We define a small transaction as one whose rollback log resides in memory.  We define a big transaction as one whose rollback log is spilled to the rollback file.
 
-When the transaction commits or aborts, the entire rollback log for the transaction is traversed and for each rollback entry the commit or abort action for the rollback entry is executed.  For example, it the transaction is committing and the rollback entry is an insertion, then the fractal tree software does nothing since we implicitly commit the insertion.  If the transaction is aborting an insertion, then the fractal tree software sends an abort fractal tree message into the appropriate fractal tree.  The time to traverse the rollback log depends on the number of operations that the transaction logged.  This time can be huge.
+When the transaction commits or aborts, the entire rollback log for the transaction is traversed and for each rollback entry the commit or abort action for the rollback entry is executed.  For example, it the transaction is committing and the rollback entry is an insertion, then the fractal tree software does nothing since we implicitly commit the insertion.  If the transaction is aborting an insertion, then the fractal tree software sends an abort message into the appropriate fractal tree.  The time to traverse the rollback log depends on the number of operations that the transaction logged.  This time can be huge.
 
 ## What is a checkpoint?
 
@@ -20,9 +20,9 @@ A reader writer lock is used to serialize transaction commits, aborts and the ch
 
 Here is how the stalls occur.
 
-1. A big transaction grabs a read lock on the checkpoint lock when it wants to commits or aborts.  
+1. A big transaction grabs a read lock on the checkpoint lock when it wants to commit or abort.  
 1. Other transactions can still grab a read lock on the checkpoint lock and commit.  So far, so good.  
-1. When a checkpoint starts, a write lock is attempted to be grabbed.  Since there is a read lock active, the write lock attempt is blocked.  
+1. A checkpoint attempts to grab a write lock in the checkpoint lock.  Since there is a read lock active, the write lock attempt is blocked.  
 1. When other transactions try to grab a read lock on the checkpoint lock, they are blocked because there is a write lock pending.  
 1. Now, all transaction commits and aborts are serialized until the big transaction completes.
 
@@ -37,8 +37,8 @@ Here is how the stalls are avoided.
 1. A big transaction grabs a read on the low priority checkpoint lock.
 1. Other big transactions can still grab a read lock on the low priority checkpoint lock.
 1. Other small transactions can grab a read lock on the high priority checkpoint lock as well.
-1. When a checkpoint starts, a write lock on the low priority checkpoint lock is attempted to be grabbed.  Since there is a read lock active, the write lock attempt is blocked.
-1. Other small transactions can continue to grab a read lock on the high priority checkpoint lock since there is no write locks pending yet.
+1. A checkpoint attempts to grab a write lock on the low priority checkpoint.  Since there is a read lock active, the write lock attempt is blocked.
+1. Other small transactions can continue to grab a read lock on the high priority checkpoint lock since there are no write locks.
 1. Eventually, the big transaction releases the low priority lock, the checkpoint thread grabs it, and then the checkpoint thread tries to grab the high priority lock.
 1. This will serialize the small transactions while the checkpoint begin runs, but we expect checkpoint begin to be relatively fast.
 
