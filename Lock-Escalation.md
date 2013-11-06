@@ -14,7 +14,7 @@ The first thread that detects that lock memory has reached its limit runs lock e
 The lock escalation algorithm escalates all of the lock trees.  Each lock tree escalation rebuilds its set of locks.  During this rebuild, the lock memory footprint oscillates wildly.
 
 ## Problems with current lock escalation
-The lock escalation time can take tens of seconds.  As a consequence, lock escalation can stall many small transactions for a long time.
+Escalating all of the lock trees can take tens of seconds.  Since the manager mutex is held during lock escalation, many small transactions can get stalled for a long time.
 
 ## Timed wait while escalation is running
 The first thread that detects that the lock memory has reached its limit runs lock escalation.  Other threads do a timed wait on a condition variable.  When these other threads wakeup, they can continue if the lock memory is below its limit.  Otherwise, they wait again, up to 1 second.  Eventually, escalation finishes and all of the threads continue.
@@ -22,13 +22,11 @@ The first thread that detects that the lock memory has reached its limit runs lo
 ## Problems with the timed wait 
 The client thread that runs escalation stalls until escalation is complete.  If this thread is running a small transaction, then that transaction gets stalled.  This is better than the current algorithm since only one of the small transactions can be stalled running lock escalation.
 
-
-## Background escalator thread
+## Background escalation thread
 When a client thread detects a full lock tree, it signals a background escalator thread to do the work.  The client thread then does a timed wait on a condition variable for 100 milliseconds.  When the condition variable is signal or when it times out, the client thread checks the memory state of the lock tree and returns an out of locks error if the lock tree is still full.
 
 ## Problems with the background escalation thread
 A customer demonstrated that if the escalator thread is delayed, then the client thread returns out of locks before the escalator thread has a chance to run.  We also have a lock tree test case that demonstrates this.
-
 
 # New Lock Escalation
 
@@ -43,7 +41,6 @@ Each lock tree maintains its lock memory use.
 The lock manager maintains the sum of the lock tree memory use.
 
 Each lock acquisition checks:
-
 
   1. If the target lock tree memory > 1/2 of the lock memory limit, then escalate the target lock tree.  If the target lock tree still uses too much memory, then return out of locks to the application.
 
