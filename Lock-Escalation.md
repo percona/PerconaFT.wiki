@@ -43,7 +43,7 @@ Each lock acquisition checks:
 
   1. If the target lock tree memory > 1/2 of the lock memory limit, then escalate the target lock tree.  If the target lock tree still uses too much memory, then return out of locks to the application.
 
-  2. If the total lock tree memory > the lock memory limit,  then escalate all lock trees in order of memory use.  Stop escalating when the total lock tree memory < 1/2 of the lock memory limit.  If the total is still > the limit, then return out of locks to the application.
+  2. If the total lock tree memory > the lock memory limit,  then escalate all lock trees in order of memory use.  Stop escalating when the total lock tree memory < 3/4 of the lock memory limit.  If the total is still > the limit, then return out of locks to the application.
 
 ## A big transaction grabs locks in one lock tree while other transactions grab locks in other lock trees
 The big transaction will detect that its lock tree memory > 1/2 of lock memory limit and will escalate its lock tree.  Since we are well below the limit, small transactions will continue to run while the big lock tree is being escalated.  Since the big transaction thread does the escalation, the small transaction threads are never stalled.
@@ -55,4 +55,4 @@ Each transaction escalates its own lock tree independent of the other transactio
 Out of locks is detected after escalating the lock tree.
 
 ## Future optimizations
-Stop escalating a lock tree when its memory use < 1/4 of its limit.
+Stop escalating a lock tree when its memory use < 3/4 of its limit.
