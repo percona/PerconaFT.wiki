@@ -3,7 +3,6 @@
 ## Rules
 All lock trees can use no more memory than the lock memory limit.
 
-
 ## Algorithm
 Lock ranges are maintained in a memory resident data structure.
 
