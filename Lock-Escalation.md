@@ -8,6 +8,8 @@ Lock ranges are maintained in a memory resident data structure.
 
 Each fractal tree has its own lock tree.
 
+The lock manager maintains the sum of lock tree memory use.
+
 The first thread that detects that lock memory has reached its limit runs lock escalation.   The lock manager mutex is held during lock escalation.  Other threads that try to acquire locks stall on the lock manager mutex until escalation completes.
 
 The lock escalation algorithm escalates all of the lock trees.  Each lock tree escalation rebuilds its set of locks.  During this rebuild, the lock memory footprint oscillates wildly.
