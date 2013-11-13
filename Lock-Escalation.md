@@ -61,6 +61,7 @@ Each transaction escalates its own lock tree independent of the other transactio
 Out of locks is detected after escalating the lock tree.
 
 ## A big transaction writes 8 lock trees
+None of the lock trees ever exceeds 1/2 of the memory limit.  However, the sum of the 8 trees does.  We detect this case and escalate one of them.  This should bring the sum below 1/2 of the limit.  Eventually, all of the 8 lock trees get escalated.
 
 ## Future optimizations
 Stop escalating a lock tree when its memory use < 3/4 of its limit.
