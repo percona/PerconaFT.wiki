@@ -1,3 +1,4 @@
+```
 // check if write locks are fair
 
 #include <stdio.h>
@@ -43,7 +44,11 @@ int main(void) {
     }
     return 0;
 }
+```
 
-
+When executing the above program, one thread gets all of the iterations because the reader writer lock is 
+unfair to multiple writers.
+```
 140022237939456 994
 140022227449600 1
+```
