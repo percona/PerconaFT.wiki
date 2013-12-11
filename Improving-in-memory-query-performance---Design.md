@@ -125,6 +125,11 @@ Deserialization for fixed-sized keys is nearly trivial.  The memory for the keys
      * (low) risk of slightly lower performance for range queries even if point queries are faster
      * risk of slower (de)serialization
     * Potential performance improvement is higher for smaller keys.
- 
+ * Performance:
+  * There were some minor performance losses.  If those are unacceptable more research is required to determine why.
+  * The dmt has two forms: array and dynamic tree
+   * We can add a third form: fixed-key tree (inlined keys, all same size).  Would automatically turn into a dynamic tree if necessary.
+   * This might improve performance slightly and reduce memory usage under certain circumstances.
+    * Does not help at all for read-only workloads 
 
 
