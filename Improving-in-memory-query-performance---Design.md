@@ -116,6 +116,15 @@ Deserialization for fixed-sized keys is nearly trivial.  The memory for the keys
   * Modify memory calculations for omt and dmt to properly use toku_memory_footprint.  (Work is wasted effort until/unless 108 is done)
    * Non trivial due to using extra space in the mempool for a temporary array.
  * (optional, probably not worth it) New disk format for variable sized keys.
-
+ * (Future performance) Further reduce cache misses:
+  * Change the dmt to have a third format (or possibly replace array format).
+  * Use a VanEmdeboas-like layout to further reduce cache misses during searches
+   * This requires some additional research/design (probably with Michael)
+   * Risk:
+    * May end up costing more in computation (to access layout) for point queries than we save in cache misses/may not give any enhanced performance.
+     * (low) risk of slightly lower performance for range queries even if point queries are faster
+     * risk of slower (de)serialization
+    * Potential performance improvement is higher for smaller keys.
+ 
 
 
