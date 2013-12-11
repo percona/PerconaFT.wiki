@@ -131,5 +131,8 @@ Deserialization for fixed-sized keys is nearly trivial.  The memory for the keys
    * We can add a third form: fixed-key tree (inlined keys, all same size).  Would automatically turn into a dynamic tree if necessary.
    * This might improve performance slightly and reduce memory usage under certain circumstances.
     * Does not help at all for read-only workloads 
+  * We can try to improve (de)serialization time for fixed-length keys that are not a multiple of 4 bytes
+  * We can try to improve serialization time (maybe not re-sort & compact under all situations).
+   * e.g. skip compaction if there is no wasted space in mempool
 
 
