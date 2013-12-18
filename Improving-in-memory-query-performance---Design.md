@@ -126,16 +126,17 @@ Deserialization for fixed-sized keys is nearly trivial.  The memory for the keys
      * risk of slower (de)serialization
     * Potential performance improvement is higher for smaller keys.
  * Performance:
-  * There were some minor performance losses.  If those are unacceptable more research is required to determine why.
-  * The dmt has two forms: array and dynamic tree
-   * We can add a third form: fixed-key tree (inlined keys, all same size).  Would automatically turn into a dynamic tree if necessary.
-   * This might improve performance slightly and reduce memory usage under certain circumstances.
-    * Does not help at all for read-only workloads 
-   * An intermediate third form:  (LOW EFFORT COMPARED TO OTHERS)
-     * Keep the dynamic tree, but just keep a boolean that says "so far, everything is same size"
-      * This would allow for the nice serialization.  Deletes would never remove this bit, and inserts CAN if they're different size.
-  * We can try to improve (de)serialization time for fixed-length keys that are not a multiple of 4 bytes
-  * We can try to improve serialization time (maybe not re-sort & compact under all situations).
-   * e.g. skip compaction if there is no wasted space in mempool
-
-
+   * There were some minor performance losses.  If those are unacceptable more research is required to determine why.
+   * The dmt has two forms: array and dynamic tree
+    * We can add a third form: fixed-key tree (inlined keys, all same size).  Would automatically turn into a dynamic tree if necessary.
+    * This might improve performance slightly and reduce memory usage under certain circumstances.
+     * Does not help at all for read-only workloads 
+    * An intermediate third form:  (LOW EFFORT COMPARED TO OTHERS)
+      * Keep the dynamic tree, but just keep a boolean that says "so far, everything is same size"
+       * This would allow for the nice serialization.  Deletes would never remove this bit, and inserts  CAN if they're different size.
+   * We can try to improve (de)serialization time for fixed-length keys that are not a multiple of 4  bytes
+   * We can try to improve serialization time (maybe not re-sort & compact under all situations).
+    * e.g. skip compaction if there is no wasted space in mempool
+ 
+ 
+ 
