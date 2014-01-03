@@ -106,7 +106,7 @@ Deserialization for fixed-sized keys is nearly trivial.  The memory for the keys
   * When there is no wasted space in a mempool, we can do a simple realloc to move leafentries from a small mempool to a larger one (instead of looking at each leafentry and copying them one at a time).
  * Code review
  * dmt
-  * (Required) Additional tests
+  * DONE: (Required) Additional tests
   * (Optional) fixing comments (some still refer to omt)
   * (Optional) adding comments (describe in dmt.h what a dmt is)
  * (optional) Remove technical debt by combining omt and dmt into single data structure.
@@ -131,7 +131,7 @@ Deserialization for fixed-sized keys is nearly trivial.  The memory for the keys
     * We can add a third form: fixed-key tree (inlined keys, all same size).  Would automatically turn into a dynamic tree if necessary.
     * This might improve performance slightly and reduce memory usage under certain circumstances.
      * Does not help at all for read-only workloads 
-    * An intermediate third form:  (LOW EFFORT COMPARED TO OTHERS)
+    * DONE: An intermediate third form:  (LOW EFFORT COMPARED TO OTHERS)
       * Keep the dynamic tree, but just keep a boolean that says "so far, everything is same size"
        * This would allow for the nice serialization.  Deletes would never remove this bit, and inserts  CAN if they're different size.
    * We can try to improve (de)serialization time for fixed-length keys that are not a multiple of 4  bytes
