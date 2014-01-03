@@ -102,7 +102,7 @@ Deserialization for fixed-sized keys is nearly trivial.  The memory for the keys
 
 
 ## Remaining Work/Future work/Open issues
- * Serial insertion optimization for basement nodes.
+ * DONE: Serial insertion optimization for basement nodes.
   * When there is no wasted space in a mempool, we can do a simple realloc to move leafentries from a small mempool to a larger one (instead of looking at each leafentry and copying them one at a time).
  * Code review
  * dmt
