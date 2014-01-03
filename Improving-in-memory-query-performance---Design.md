@@ -9,7 +9,7 @@ There was some technical debt that prevented us from easily designing and implem
 As of Dec 10, 2013, fixing this technical debt is on master in Tokutek/ft-index
 
 ### Refactoring basement nodes into a class
-Prior to this effort, basement nodes only existed as concepts and leafentries included keys.
+Prior to this effort, basement nodes weren't really a data structure (were implemented by a set of a macros) and leafentries included keys.
 Single leafentries (or groups) were accessed or modified in many different places.
 We created a class `bn_data` to contain all leafentries and keys in a basement node:
  * A `mempool` to hold the actual leafentries
@@ -25,7 +25,20 @@ All methods for accessing `LEAFENTRY`s was refactored to one of three cases
  * Those that needed access to just the leafentry
  * Those that needed both
 
-This necessitated changing the way deserialization (of basement nodes) to separate key-leafentry pairs, and then combined them again.  We stored key leafentry pairs contiguously (4 bytes for the keylen, the key itself, then the leafentry).
+We wrote the basement node class such that its api treated keys and leafentries separately.
+We didn't yet have a dmt, so what we did was made an intermediate structure; in memory the key and leafentry pair were stored next to each other.
+
+    [4 bytes key_size] [key_size bytes] [rest of leafentry]
+For example, leafentry with a key of "foo":
+
+    [4 byte integer: 4] [f o o \0] [rest of leafentry]
+
+
+
+ "klpair":  keylen followed by key bytes followed by the leafentry.
+To do that, during deserialization we split up the KEY/Leafentry pair into key and leafentry, and then wrote them into the mempool next to each other.
+
+We stored key leafentry pairs contiguously (4 bytes for the keylen, the key itself, then the leafentry).
 
 ### Using templated omt for type safety and speed
 `bn_data` used an `OMT` to hold pointers into the mempool.
