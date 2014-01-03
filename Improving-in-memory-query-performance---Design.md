@@ -92,21 +92,21 @@ Format 25 is:
  * 1 byte magic number
  * 4 byte `num_entries`
  * A new basement-node header:
-  * 4 byte `key_data_size` (total memory for all keys combined including extra 4 bytes each for key)
-   * Note: The extra 4 bytes is used either for the keylen (variable-length keys), or for the offset of  that key's leafentry (for fixed-length keys)
-  * 4 byte `val_data_size` (total memory for all `leafentry`s
-  * 4 byte `fixed_key_length` (0 if keys are variable length)
-  * 1 byte `all_keys_same_length` (0 or 1)
-  * 1 byte `keys_vals_separate` (0 or 1)
-   * Note:  Currently keys_vals_separate must equal all_keys_same_length.  In the future we may change the on disk format for variable sized keys.
+   * 4 byte `key_data_size` (total memory for all keys combined including extra 4 bytes each for key)
+     * Note: The extra 4 bytes is used either for the keylen (variable-length keys), or for the offset of  that key's leafentry (for fixed-length keys)
+   * 4 byte `val_data_size` (total memory for all `leafentry`s
+   * 4 byte `fixed_key_length` (0 if keys are variable length)
+   * 1 byte `all_keys_same_length` (0 or 1)
+   * 1 byte `keys_vals_separate` (0 or 1)
+     * Note:  Currently keys_vals_separate must equal all_keys_same_length.  In the future we may change the on disk format for variable sized keys.
  * if `keys_vals_separate == 0` (which means variable sized keys)
-  * All `LEAFENTRY`s in sorted order (this part exactly the same as version 24)
+   * All `LEAFENTRY`s in sorted order (this part exactly the same as version 24)
  * else (fixed sized keys)
-  * for each key:
-   * 4 byte le_offset (offset of leafentry in mempool)
-   * `fixed_key_length` bytes: the actual key
-  * The leafentry mempool. (equivalently all `leafentry`s in sorted order)
-   * Note: Before serialization the mempool is compacted (converted to sorted order with no fragmentation)
+   * for each key:
+     * 4 byte le_offset (offset of leafentry in mempool)
+     * `fixed_key_length` bytes: the actual key
+   * The leafentry mempool. (equivalently all `leafentry`s in sorted order)
+     * Note: Before serialization the mempool is compacted (converted to sorted order with no fragmentation)
 
 Deserialization for variable sized keys/upgrading from version 24 is nearly identical.
 If the version is 24 we don't expect the additional header and overallocate memory (and then compact after loading).  If the version is 25 we do the same but we don't need to overallocate memory.  Thus the upgrade is almost trivial.
