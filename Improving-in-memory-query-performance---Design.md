@@ -116,40 +116,39 @@ Deserialization for fixed-sized keys is nearly trivial.  The memory for the keys
 
 ## Remaining Work/Future work/Open issues
  * DONE: Serial insertion optimization for basement nodes.
-  * When there is no wasted space in a mempool, we can do a simple realloc to move leafentries from a small mempool to a larger one (instead of looking at each leafentry and copying them one at a time).
+   * When there is no wasted space in a mempool, we can do a simple realloc to move leafentries from a small mempool to a larger one (instead of looking at each leafentry and copying them one at a time).
  * Code review
  * dmt
-  * DONE: (Required) Additional tests
-  * (Optional) fixing comments (some still refer to omt)
-  * (Optional) adding comments (describe in dmt.h what a dmt is)
+   * DONE: (Required) Additional tests
+   * (Optional) fixing comments (some still refer to omt)
+   * (Optional) adding comments (describe in dmt.h what a dmt is)
  * (optional) Remove technical debt by combining omt and dmt into single data structure.
-  * Possibly make templated omt be a wrapper around the templated dmt.
+   * Possibly make templated omt be a wrapper around the templated dmt.
  * (related, but can be done in the future) Tokutek/ft-index#108
-  * `toku_memory_footprint` calculation is wrong.  Can be too large in common cases (and too small in pathological cases)
-  * Modify memory calculations for omt and dmt to properly use toku_memory_footprint.  (Work is wasted effort until/unless 108 is done)
-   * Non trivial due to using extra space in the mempool for a temporary array.
+   * `toku_memory_footprint` calculation is wrong.  Can be too large in common cases (and too small in pathological cases)
+   * Modify memory calculations for omt and dmt to properly use toku_memory_footprint.  (Work is wasted effort until/unless 108 is done)
+     * Non trivial due to using extra space in the mempool for a temporary array.
  * (optional, probably not worth it) New disk format for variable sized keys.
  * (Future performance) Further reduce cache misses:
-  * Change the dmt to have a third format (or possibly replace array format).
-  * Use a VanEmdeboas-like layout to further reduce cache misses during searches
-   * This requires some additional research/design (probably with Michael)
-   * Risk:
-    * May end up costing more in computation (to access layout) for point queries than we save in cache misses/may not give any enhanced performance.
-     * (low) risk of slightly lower performance for range queries even if point queries are faster
-     * risk of slower (de)serialization
-    * Potential performance improvement is higher for smaller keys.
+   * Change the dmt to have a third format (or possibly replace array format).
+   * Use a VanEmdeboas-like layout to further reduce cache misses during searches
+     * This requires some additional research/design (probably with Michael)
+     * Risk:
+       * May end up costing more in computation (to access layout) for point queries than we save in cache misses/may not give any enhanced performance.
+       * (low) risk of slightly lower performance for range queries even if point queries are faster
+       * risk of slower (de)serialization
+     * Potential performance improvement is higher for smaller keys.
  * Performance:
-   * There were some minor performance losses.  If those are unacceptable more research is required to determine why.
    * The dmt has two forms: array and dynamic tree
-    * We can add a third form: fixed-key tree (inlined keys, all same size).  Would automatically turn into a dynamic tree if necessary.
-    * This might improve performance slightly and reduce memory usage under certain circumstances.
-     * Does not help at all for read-only workloads 
-    * DONE: An intermediate third form:  (LOW EFFORT COMPARED TO OTHERS)
-      * Keep the dynamic tree, but just keep a boolean that says "so far, everything is same size"
-       * This would allow for the nice serialization.  Deletes would never remove this bit, and inserts  CAN if they're different size.
+     * We can add a third form: fixed-key tree (inlined keys, all same size).  Would automatically turn into a dynamic tree if necessary.
+       * This might improve performance slightly and reduce memory usage under certain circumstances.
+       * Does not help at all for read-only workloads 
+   * DONE: An intermediate third form:  (LOW EFFORT COMPARED TO OTHERS)
+     * Keep the dynamic tree, but just keep a boolean that says "so far, everything is same size"
+     * This would allow for the nice serialization.  Deletes would never remove this bit, and inserts  CAN if they're different size.
    * We can try to improve (de)serialization time for fixed-length keys that are not a multiple of 4  bytes
    * We can try to improve serialization time (maybe not re-sort & compact under all situations).
-    * e.g. skip compaction if there is no wasted space in mempool
+     * e.g. skip compaction if there is no wasted space in mempool
  
  
  
