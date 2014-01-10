@@ -26,7 +26,7 @@
 ## New Problems
 1. Since the manager mutex is still held during lock escalation, new lock trees can not be added or removed from the manager.  We could use reference counts on the lock trees when they are being escalated and release the manager mutex during escalation.
 2. More lock trees than necessary are escalated.  We could escalate only those lock trees touched by the big transaction.
-3. Escalation on trees than can not be further consolidated still occurs.  We could mark the lock trees so that unnecessary escalation can be avoided.
+3. Escalation on trees that can not be further escalated still occurs.  We could mark the lock trees so that unnecessary escalations can be avoided.
 
 
 
