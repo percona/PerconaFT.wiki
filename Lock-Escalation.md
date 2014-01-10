@@ -19,7 +19,7 @@
 1. A big transaction can not use more than 1/2 of the lock memory limit.
 2. All lock trees can use no more memory than the lock memory limit.
 
-## Design
+## New algorithm
 1. Pick big transactions to run lock escalation.
 2. Allow small transactions to run while lock escalation is in progress.
 
