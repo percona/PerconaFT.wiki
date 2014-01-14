@@ -22,11 +22,13 @@
 ## New algorithm
 1. Pick big transactions to run lock escalation.  A big transaction is a transaction with a spilled rollback log.
 2. When acquiring a lock, a big transaction checks if the current lock tree memory use > 1/2 of the limit. If it is, then all lock trees are escalated.  This allows small transactions to run while lock escalation is in progress since they are small (by definition) and the lock tree memory use is less than the limit.
+3. Hold the manager mutex while generating the list of lock trees to escalate.  For each lock tree found, increment its reference count so that it does not get deleted before it is escalated.
+4. Release the manager mutex after the lock tree list is created and before the lock trees are escalated.
+5. Release the lock tree reference after it has been escalated.
 
 ## New Problems
-1. Since the manager mutex is still held during lock escalation, new lock trees can not be added or removed from the manager.  We could use reference counts on the lock trees when they are being escalated and release the manager mutex during escalation.
-2. More lock trees than necessary are escalated.  We could escalate only those lock trees touched by the big transaction.
-3. Escalation on trees that can not be further escalated still occurs.  We could mark the lock trees so that unnecessary escalations can be avoided.
+1. More lock trees than necessary are escalated.  We could escalate only those lock trees touched by the big transaction.  Alternatively, we can stop escalating when the lock tree memory footprint is less than some lower bound.
+2. Escalation on trees that can not be further escalated still occurs.  We could mark the lock trees so that unnecessary escalations can be avoided.
 
 
 
