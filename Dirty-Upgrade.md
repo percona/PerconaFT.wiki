@@ -1,12 +1,8 @@
 == The problem
-TokuFT runs recovery when its environment is opened and its recovery log does not end with a clean shutdown log entry.  
-The version of the recovery log must be the same as the version of the recovery software.  
+TokuFT runs recovery when its environment is opened and its recovery log does not end with a clean shutdown log entry.  The version of the recovery log must be the same as the version of the recovery software.  
 When these versions are different, TokuFT recovery does not run and the open of the environment fails.
 
-Unfortunately, many MySQL users expect that new MySQL versions can run recovery on older versions of the database files.  
-If there is a version mismatch, the MySQL user must install the correct older version, run recovery with it, do a clean shutdown, and then install the new version of the software.  
-This is a pain.  
-We describe how TokuFT can support several versions of its recovery log and other files so that upgrade is much simpler.
+Unfortunately, many MySQL users expect that new MySQL versions can run recovery on older versions of the database files.  If there is a version mismatch, the MySQL user must install the correct older version, run recovery with it, do a clean shutdown, and then install the new version of the software.  This is a pain.  We describe how TokuFT can support several versions of its recovery log and other files so that upgrade is much simpler.
 
 == Differences in log versions of interest
 Diff version 24 and 25
