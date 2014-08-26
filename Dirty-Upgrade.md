@@ -33,6 +33,7 @@ The disk version is the verion of the log on disk.
 The soft version is the version of the logging software currently running.
 
 The upgrade rules applied in this order are:
+
 1. If disk version > soft version then error, can not go backwards.
 2. If disk version == soft version then ok, run recovery if not clean shutdown.
 3. If any version && clean shutdown, then ok, no need for recovery.
