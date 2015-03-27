@@ -10,7 +10,6 @@ When you type :
 `$ tokuftdump --interactive /path/to/fractal-tree-file`
 you get ftdump prompt then type help to see the newly added options/features(on bold):
 `ftdump>help`
-
 `help`
 
 `header`
