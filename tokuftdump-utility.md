@@ -1,4 +1,4 @@
-tokuftdump utility
+
 A- What is tokuftdump:
 It’s an utility that intended to diagnose and look into the fractal tree file (i.e on disk representation of the FT), for more details on how fractal tree works please read this presentation by two of the founders of Tokutek Mike and Martin, check out this blog by my colleague Joe LeFlame it has a good example that you can use to verify the claim, and it will not hurt if you can look to this FAQ  promise :)
 This tool could be used in conjunction with above materials to help provide support with useful data , and/or simply understand help you understand how FT works.
