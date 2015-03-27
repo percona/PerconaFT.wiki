@@ -10,20 +10,34 @@ When you type :
 `$ tokuftdump --interactive /path/to/fractal-tree-file`
 you get ftdump prompt then type help to see the newly added options/features(on bold):
 `ftdump>help`
+
 `help`
+
 `header`
+
 `mr/MessagesReport [NUMBER]`
+
       `Reports messages for the level of the tree you want get more details about`
 `rf/readFile /path/to/ft-file-name`
+
       `Switch to a different FT`
+
 `node NUMBER`
+
 `bx OFFSET | block_translation OFFSET`
+
 `dumpdata 0|1`
+
 `fragmentation`
+
 `nodesizes`
+
 `garbage/g`
+
 `file OFFSET SIZE [outfilename]`
+
 `quit`
+
 2- We added option --json 
 `$ tokuftdump --json /path/to/fractal-tree-file`
 to generate message report of the full fractal tree and store it in a json file for processing by monitoring tools.
