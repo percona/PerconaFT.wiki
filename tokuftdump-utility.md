@@ -2,5 +2,5 @@ tokuftdump is an utility that intended to diagnose and look into the fractal tre
 This tool could be used in conjunction with above materials to help provide support with useful data , and/or simply understand help you understand how FT works.
 So the goal of this blog is to explain what and how to use tokuftdump utility to diagnose problems like slow query execution, degraded performance, or simply help you understand how your data is presented in the FT.
 
-For more how to run some of the commands please see the full write up on this google doc:
+For more on how to run some of the commands please see the full write up on this google doc:
 [tokuftdump](https://docs.google.com/a/tokutek.com/document/d/1RtY1PypaOKRloCGrRv_j9HSRi_ExK5nRaWWwccjRVbw/edit?usp=sharing)
