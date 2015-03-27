@@ -16,6 +16,7 @@ you get ftdump prompt then type help to see the newly added options/features(on 
 
 `mr/MessagesReport [NUMBER]`
       `Reports messages for the level of the tree you want get more details about`
+
 `rf/readFile /path/to/ft-file-name`
 
       `Switch to a different FT`
