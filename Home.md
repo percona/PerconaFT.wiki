@@ -29,9 +29,11 @@ See [README-TOKUDB][license].
 
 Unit tests
 ----------
-[Fractal-tree-unit-tests]
+
+[Fractal tree unit tests]: http://github.com/Tokutek/ft-index/wiki/Fractal-tree-unit-tests
 
 Stress tests
------------
-[Fractal-tree-stress-tests]
+------------
+
+[Fractal tree stress tests]: http://github.com/Tokutek/ft-index/wiki/Fractal-tree-stress-tests
 
