@@ -26,3 +26,12 @@ TokuFT is available under the GPL version 2, with slight modifications.
 See [README-TOKUDB][license].
 
 [license]: http://github.com/Tokutek/ft-index/blob/master/README-TOKUDB
+
+Unit tests
+----------
+[Fractal-tree-unit-tests]
+
+Stress tests
+-----------
+[Fractal-tree-stress-tests]
+
