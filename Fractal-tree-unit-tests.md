@@ -16,16 +16,16 @@ git clone -b ID https://github.com/Tokutek/ft-index ft-index
 
 Get the jemalloc source from either Tokutek's repository or from jemalloc's repository
 ```
-git clone -b ID https://github.com/Tokutek/jemalloc jemalloc
+git clone -b ID https://github.com/Tokutek/jemalloc ft-index/third_party/jemalloc
 OR
-git clone -b 3.6.0 https://github.com/jemalloc/jemalloc jemalloc
+git clone -b 3.6.0 https://github.com/jemalloc/jemalloc ft-index/third_party/jemalloc
 ```
 Jemalloc is NOT necessary to run the tests.
 
 
 Build the code
 ```
-mkdir ft-index-build && cd ft-index-build
+mkdir ft-index-release-build && cd ft-index-release-build
 cmake -DCMAKE_BUILD_TYPE=Release ../ft-index
 make -j8
 ```
