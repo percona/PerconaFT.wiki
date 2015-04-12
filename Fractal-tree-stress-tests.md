@@ -5,12 +5,20 @@ svn checkout --depth immediates https://svn.tokutek.com/tokudb
 cd svn.tokutek.com/tokudb/tokudb.data
 svn up --depth infinity
 ```
+Some of the tests will be skipped if the data files are not avilable.
 
 Get the code.  Use the commit ID for the version under test.
 ```
-git clone -b ID git@github.com:Tokutek/ft-index ft-index
-git clone -b ID git@github.com:Tokutek/jemalloc ft-index/third_party/jemalloc
+git clone -b ID https://github.com/Tokutek/ft-index ft-index
 ```
+
+Get jemalloc from either Tokutek's repository or from jemalloc's repository
+```
+git clone -b ID https://github.com/Tokutek/jemalloc jemalloc
+OR
+git clone -b 3.6.0 https://github.com/jemalloc/jemalloc jemalloc
+```
+Jemalloc is NOT necessary to run the tests.
 
 Start the stress tests. Change the branch parameter to the version under tested.
 ```
