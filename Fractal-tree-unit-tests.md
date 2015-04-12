@@ -7,14 +7,14 @@ svn checkout --depth immediates https://svn.tokutek.com/tokudb
 cd svn.tokutek.com/tokudb/tokudb.data
 svn up --depth infinity
 ```
-Some of the tests will be skipped if the data files are not avilable.
+Some of the tests will be skipped if the data files are not available.
 
-Get the code.  Use the commit ID for the version under test.
+Get the fractal tree source.  Use the commit ID for the version under test.
 ```
 git clone -b ID https://github.com/Tokutek/ft-index ft-index
 ```
 
-Get jemalloc from either Tokutek's repository or from jemalloc's repository
+Get the jemalloc source from either Tokutek's repository or from jemalloc's repository
 ```
 git clone -b ID https://github.com/Tokutek/jemalloc jemalloc
 OR
