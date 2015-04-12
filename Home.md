@@ -11,8 +11,8 @@ TokuFT is provided as a shared library with an interface similar to
 Berkeley DB.
 
 To build the full MySQL product, see the instructions for
-[Tokutek/ft-engine][ft-engine].  To build TokuMX, see the instructions
-for [Tokutek/mongo][mongo].  This document covers TokuFT only.
+[Tokutek/ft-engine][tokudb-engine].  To build TokuMX, see the instructions
+for [Tokutek/mongo][tokumx].  This document covers TokuFT only.
 
 [tokudb-engine]: https://github.com/Tokutek/tokudb-engine
 [tokumx]: https://github.com/Tokutek/mongo
