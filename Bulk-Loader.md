@@ -8,6 +8,8 @@ The extract phase runs on 2 threads.  The client thread feeds rows into the load
 
 The merge phase runs on 2 threads.  The client thread runs a multi-stage merge sort of all of the tokuld files.  The last stage of the merge feeds a sequence of sorted rows to a background thread that writes them out into a fractal tree file.
 
+There are some additional threads to double buffer the file I/O.
+
 A long time ago, cilk parallelized these two phases quite extensively.  The two sorts were parallel, and cilk would schedule all of the index builds in parallel.  No cilk means that this parallelism is gone.  today, each index is handled sequentially.
 
 We do have 2 threads running during the extract phase (for each client), and have 2 threads during the merge phase.  In addition, the last stage of writing out fractal tree files can run on several threads which do call of the block serialization and compression in parallel.
