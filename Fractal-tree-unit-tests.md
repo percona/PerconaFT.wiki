@@ -25,10 +25,11 @@ Jemalloc is NOT necessary to run the tests.
 
 Build the code
 ```
-mkdir ft-index-release-build && cd ft-index-release-build
+mkdir ft-index-build && cd ft-index-build
 cmake -DCMAKE_BUILD_TYPE=Release ../ft-index
 make -j8
 ```
+Could also use Debug build.
 
 Run tests
 ```
