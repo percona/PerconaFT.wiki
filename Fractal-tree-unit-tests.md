@@ -9,7 +9,7 @@ svn up --depth infinity
 ```
 Some of the tests will be skipped if the data files are not available.
 
-Get the fractal tree source.  Use the commit ID for the version under test.
+Get the fractal tree source.  Use the commit ID or tag for the version under test.
 ```
 git clone -b ID https://github.com/Tokutek/ft-index ft-index
 ```
