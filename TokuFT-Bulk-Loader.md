@@ -1,4 +1,4 @@
-# TokuFT Loader
+# TokuFT Bulk Loader
 Rich Prohaska
 
 ## Outline
