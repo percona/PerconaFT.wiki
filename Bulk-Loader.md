@@ -31,10 +31,10 @@ Load data to a set of empty fractal trees associated with a higher level table o
 Create a new fractal tree index on a higher level table or collection.  In this case, there is one destination fractal tree.
 
 ## Loader Flow
-1 Put rows into the loader
-2 Extract rows for each of the destination fractal trees
-3 Merge sort the temporary files
-4 Write fractal tree files from a sorted stream of rows
+1. Put rows into the loader
+1. Extract rows for each of the destination fractal trees
+1. Merge sort the temporary files
+1. Write fractal tree files from a sorted stream of rows
 
 ## Put rows into the loader
 The application puts rows into the loader. This part of the loader accumulates these rows into an in memory row set.  When the row set gets big enough, it is passed to an extractor thread to handle. 
