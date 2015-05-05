@@ -1,5 +1,4 @@
 # TokuFT Internals
-Rich Prohaska
 
 [[YDB Interface|TokuFT-YDB-Interface]]
 
