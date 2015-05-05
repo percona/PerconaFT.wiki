@@ -79,7 +79,7 @@ We can use fractal tree insertions to replace the current loader implementation 
 
 
 ## Source
-github.com/tokutek/ft-index/ft/loader
+https://github.com/tokutek/ft-index/ft/loader
 
 ## Documentation
 https://trac.tokutek.com/tokudb/wiki/TokuWiki/Imp/BulkLoad
