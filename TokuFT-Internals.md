@@ -25,6 +25,6 @@ Rich Prohaska
 
 [[Compression|TokuFT-Compression]]
 
-[[Loader|TokuFT-BulkLoader]]
+[[Loader|TokuFT-Bulk-Loader]]
 
 [[Portability|TokuFT-Portability]]
