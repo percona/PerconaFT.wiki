@@ -11,7 +11,7 @@ PerconaFT is provided as a shared library with an interface similar to
 Berkeley DB.
 
 To build the full Percona Server product, see the instructions for
-[Percona/PerconaFT][tokudb-engine].  To build TokuMX, see the instructions
+[Percona/tokudb-engine][tokudb-engine].  To build TokuMX, see the instructions
 for [Percona/percona-server-mongo][tokumx].  This document covers PerconaFT only.
 
 [tokudb-engine]: https://github.com/Percona/tokudb-engine
