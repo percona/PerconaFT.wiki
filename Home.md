@@ -1,29 +1,29 @@
-Welcome to the ft-index wiki!
+Welcome to the PerconaFT wiki!
 
-TokuFT
+PerconaFT
 ======
 
-TokuFT is a high-performance, transactional key-value store, used in the
-TokuDB storage engine for MySQL and MariaDB and in TokuMX, the
+PerconaFT is a high-performance, transactional key-value store, used in the
+TokuDB storage engine for Percona Server and in TokuMX, the
 high-performance MongoDB distribution.
 
-TokuFT is provided as a shared library with an interface similar to
+PerconaFT is provided as a shared library with an interface similar to
 Berkeley DB.
 
-To build the full MySQL product, see the instructions for
-[Tokutek/ft-engine][tokudb-engine].  To build TokuMX, see the instructions
-for [Tokutek/mongo][tokumx].  This document covers TokuFT only.
+To build the full Percona Server product, see the instructions for
+[Percona/PerconaFT][tokudb-engine].  To build TokuMX, see the instructions
+for [Percona/percona-server-mongo][tokumx].  This document covers PerconaFT only.
 
-[tokudb-engine]: https://github.com/Tokutek/tokudb-engine
-[tokumx]: https://github.com/Tokutek/mongo
+[tokudb-engine]: https://github.com/Percona/tokudb-engine
+[tokumx]: https://github.com/Percona/percona-server-mongo
 
 License
 -------
 
-TokuFT is available under the GPL version 2, with slight modifications.
+PerconaFT is available under the GPL version 2, and AGPL version 3, with slight modifications.
 See [README-TOKUDB][license].
 
-[license]: http://github.com/Tokutek/ft-index/blob/master/README-TOKUDB
+[license]: http://github.com/Percona/PerconaFT/blob/master/README-TOKUDB
 
 Tests
 -----
